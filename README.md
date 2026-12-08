@@ -6,19 +6,20 @@
   />
 
   <p>
-    I build and optimize LLM inference systems, from GPU kernels and KV-cache-aware scheduling<br/>
-    to multi-GPU serving and speculative decoding.
+    I build and optimize LLM &amp; multimodal inference systems — from GPU kernels and KV-cache scheduling<br/>
+    to multi-GPU speculative decoding, performance simulation, and heterogeneous accelerator serving.
   </p>
 
   <p>
     <code>LLM Serving</code>
-    <code>Triton Kernels</code>
+    <code>SGLang / vLLM</code>
     <code>Speculative Decoding</code>
+    <code>GPU Kernels</code>
     <code>Multi-GPU</code>
   </p>
 
   <sub>
-    M.S. in Computer Science @ Zhejiang Normal University · Graduating 2027 · Open to opportunities
+    M.S. in Computer Science @ Zhejiang Normal University · Class of 2027 · Open to AI Infra roles
   </sub>
 </div>
 
@@ -38,36 +39,35 @@
 
 ## What I Work On
 
-- **Inference Acceleration** — speculative decoding, verification-budget scheduling, CUDA Graph bucketing, and throughput / latency trade-offs.
-- **GPU Kernel Optimization** — Nsight profiling and Triton development for MoE fusion, shape-specific tiling, and numerical correctness.
-- **LLM Serving Systems** — vLLM scheduling, KV / prefix cache reuse, AWQ deployment, tensor-parallel topology, and observability.
+- **LLM Inference &amp; Speculative Decoding** — SGLang / vLLM serving, DSpark speculative decoding on 8×B300 (2.8T MXFP4), PyTorch Profiler / Nsight Systems trace analysis, Mamba/ReplaySSM state pool sizing, and ragged CUDA Graph optimization.
+- **Performance Simulation &amp; Serving Platforms** — multi-accelerator deployment and AISimulate calibration on Ascend 910C (GLM-5.2 744B, Qwen3.5 397B), plus cache-aware routing (llm-d / NVIDIA Dynamo / Mooncake KV Cache).
+- **Multimodal &amp; GPU Kernel Optimization** — multi-GPU video/audio DiT acceleration (LightX2V 8-step distillation, AdaCluster sparse attention, Ulysses + FSDP) and CUDA / Triton kernel &amp; KV-cache tuning across NVIDIA B300, Ascend 910C, MetaX C500/C550, and Iluvatar BI-V150.
 
 ## Selected Work
 
-| Project | What I worked on |
+| Project | Highlights |
 | --- | --- |
-| [**DSpark Multi-GPU Serving**](https://github.com/xuhuan51/dspark-spec-serving-benchmark) | Multi-GPU speculative decoding in vLLM, with verification-budget scheduling, CUDA Graph bucketing, and paired throughput / token-latency benchmarks. |
-| [**LLM Serving Stack**](https://github.com/xuhuan51/llm-serving-stack) | Reproducible serving experiments covering tensor-parallel topology, KV / prefix cache behavior, quantized deployment, GPU profiling, and SLO analysis. |
+| [**DSpark Multi-GPU Serving Benchmark**](https://github.com/xuhuan51/dspark-spec-serving-benchmark) | 8×B300 SGLang serving &amp; profiling for **Kimi-K3 MXFP4 (2.8T) + DSpark**: C32 +57.9% throughput (TPOT P50 68.6→48.6 ms); Profiler-driven Mamba pool unlock (39→72), Compact Verify + SPS table + D2H sync removal (−21.0% decode GPU time, 713.3 tok/s E2E / 1,516.0 tok/s peak). |
+| [**AISimulate Multi-Accelerator**](https://github.com/xuhuan51/aisimulate-multi-accelerator) | Multi-accelerator LLM serving simulation and calibration workflows across Ascend 910C &amp; NVIDIA GPUs, cutting throughput prediction error on GLM-5.2 (+53.4%→+8.6%) and Qwen3.5-397B (+42–49%→+1.9–4.3%). |
+| [**LLM Serving Stack**](https://github.com/xuhuan51/llm-serving-stack) | Reproducible serving experiments covering TP/DP topology (2×TP4 vs TP8), vLLM V1 prefix-aware admission control (2.70× task throughput), FlashInfer decode tuning, and SLO analysis. |
+| [**vLLM MoE Kernels**](https://github.com/xuhuan51/vllm-moe-kernels) | MoE kernel profiling, shape-specific tiling, and numerical correctness experiments for GPU inference optimization. |
 
 ## Open Source
 
-- [vLLM #51381](https://github.com/vllm-project/vllm/pull/51381) · **Merged** — session identity propagation for GPU KV Events, with serialization compatibility and prefix-cache regression coverage.
-- [vLLM-Omni #8279](https://github.com/vllm-project/vllm-omni/pull/8279) · **Merged** — restored Qwen3-Omni realtime routing for typed stage configs, with WebSocket and error-event regression coverage.
-- [AISimulate #928](https://github.com/ai-dynamo/aisim/pull/928) · **Merged** — modeled CPU batch-selection latency in non-overlapped SGLang replay.
-- [AISimulate #736](https://github.com/ai-dynamo/aisim/pull/736) · **Open** — retained large calibration checkpoints during supervised search, with memory-bounded recovery of partial results.
-- [AISimulate #785](https://github.com/ai-dynamo/aisim/pull/785) · **Open** — added SGLang prefill chunk-size search independent of the batch token budget.
-- [AISimulate #571](https://github.com/ai-dynamo/aisim/pull/571) · **Open** — aligned simulated request admission and LRU prefix-cache eviction with native SGLang.
-- [AISimulate #737](https://github.com/ai-dynamo/aisim/pull/737) · **Draft** — proposed contributing Ascend 910C operator measurements, with a reproducible validation sample.
+- **vLLM** · [#51381](https://github.com/vllm-project/vllm/pull/51381) (**Merged**) — propagate request `session_id` into GPU `BlockStored` KV Events with backward-compatible serialization and prefix-cache regression tests.
+- **vLLM-Omni** · [#8279](https://github.com/vllm-project/vllm-omni/pull/8279) (**Merged**) — fix Qwen3-Omni realtime routing fallback under typed stage configs.
+- **NVIDIA Dynamo / aisim** · [#928](https://github.com/ai-dynamo/aisim/pull/928) / [#785](https://github.com/ai-dynamo/aisim/pull/785) / [#736](https://github.com/ai-dynamo/aisim/pull/736) (**Merged**) — add SGLang serial-replay CPU batch-selection modeling and Chunked Prefill search; fix large calibration checkpoint loss during supervised search.
+- **SGLang** · [#56251](https://github.com/sgl-project/sglang/pull/56251) / [#56258](https://github.com/sgl-project/sglang/pull/56258) (**Open**) — eliminate per-step D2H sync on DSpark ragged-verify CUDA Graph hot path; fix Mamba/ReplaySSM state-cache reservation in KV budget hints.
 
 ## Working With
 
-`Python` · `C++` · `CUDA` · `Triton` · `PyTorch` · `vLLM` · `NCCL` · `Nsight` · `Docker` · `Kubernetes` · `Prometheus`
+`Python` · `C++` · `CUDA` · `Triton` · `PyTorch` · `SGLang` · `vLLM` · `NCCL` · `Nsight Systems` · `Docker` · `Kubernetes` · `Prometheus`
 
 <details>
 <summary>Earlier work: AI agents and agent platforms</summary>
 
-- [**DBOps Enterprise Copilot**](https://github.com/xuhuan51/dbops-enterprise-copilot) — a LangGraph Text-to-SQL agent with hybrid schema retrieval, graph-based join planning, SQL verification, and Kubernetes delivery.
-- **Argus & Alice** — AIOps workflows and agent-platform engineering: evidence-based RCA, sandbox runtimes, streaming orchestration, evaluation, and reliability.
+- [**DBOps Enterprise Copilot**](https://github.com/xuhuan51/dbops-enterprise-copilot) — LangGraph Text-to-SQL agent with hybrid schema retrieval, SQL validation, and Kubernetes delivery (200+ internal users, 400+ daily calls).
+- **Argus &amp; Alice** — AIOps workflows and agent-platform engineering: evidence-based RCA, sandbox runtimes, streaming orchestration, and evaluation.
 
 </details>
 
