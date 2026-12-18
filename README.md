@@ -66,7 +66,7 @@
 <details>
 <summary>Earlier work: AI agents and agent platforms</summary>
 
-- [**DBOps Enterprise Copilot**](https://github.com/xuhuan51/dbops-enterprise-copilot) — LangGraph Text-to-SQL agent with hybrid schema retrieval, SQL validation, and Kubernetes delivery (200+ internal users, 400+ daily calls).
+- **DBOps Enterprise Copilot** — LangGraph Text-to-SQL agent with hybrid schema retrieval, SQL validation, and Kubernetes delivery (200+ internal users, 400+ daily calls).
 - **Argus &amp; Alice** — AIOps workflows and agent-platform engineering: evidence-based RCA, sandbox runtimes, streaming orchestration, and evaluation.
 
 </details>
