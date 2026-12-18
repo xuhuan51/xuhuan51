@@ -58,7 +58,6 @@
 - **vLLM** · [#51381](https://github.com/vllm-project/vllm/pull/51381) (**Merged**) — propagate request `session_id` into GPU `BlockStored` KV Events with backward-compatible serialization and prefix-cache regression tests.
 - **vLLM-Omni** · [#8279](https://github.com/vllm-project/vllm-omni/pull/8279) (**Merged**) — fix Qwen3-Omni realtime routing fallback under typed stage configs.
 - **NVIDIA Dynamo / aisim** · [#928](https://github.com/ai-dynamo/aisim/pull/928) / [#785](https://github.com/ai-dynamo/aisim/pull/785) / [#736](https://github.com/ai-dynamo/aisim/pull/736) (**Merged**) — add SGLang serial-replay CPU batch-selection modeling and Chunked Prefill search; fix large calibration checkpoint loss during supervised search.
-- **SGLang** · [#56251](https://github.com/sgl-project/sglang/pull/56251) / [#56258](https://github.com/sgl-project/sglang/pull/56258) (**Open**) — eliminate per-step D2H sync on DSpark ragged-verify CUDA Graph hot path; fix Mamba/ReplaySSM state-cache reservation in KV budget hints.
 
 ## Working With
 
