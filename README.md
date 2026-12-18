@@ -41,7 +41,7 @@
 
 - **LLM Inference &amp; Speculative Decoding** — SGLang / vLLM serving, DSpark speculative decoding on 8×B300 (2.8T MXFP4), PyTorch Profiler / Nsight Systems trace analysis, Mamba/ReplaySSM state pool sizing, and ragged CUDA Graph optimization.
 - **Performance Simulation &amp; Serving Platforms** — multi-accelerator deployment and AISimulate calibration on Ascend 910C (GLM-5.2 744B, Qwen3.5 397B), plus cache-aware routing (llm-d / NVIDIA Dynamo / Mooncake KV Cache).
-- **Multimodal &amp; GPU Kernel Optimization** — multi-GPU video/audio DiT acceleration (LightX2V 8-step distillation, AdaCluster sparse attention, Ulysses + FSDP) and CUDA / Triton kernel &amp; KV-cache tuning across NVIDIA B300, Ascend 910C, MetaX C500/C550, and Iluvatar BI-V150.
+- **Multimodal &amp; GPU Kernel Optimization** — multi-GPU video/audio DiT acceleration (VDN-MiniMax-H3, LightX2V 8-step distillation, Block-Sparse / AdaCluster attention, LeMiCa caching, ChunkDiT, 2K/4K Ulysses + FSDP) and CUDA / Triton kernel &amp; KV-cache tuning across NVIDIA B300, Ascend 910C, MetaX C500/C550, and Iluvatar BI-V150.
 
 ## Selected Work
 
@@ -49,6 +49,7 @@
 | --- | --- |
 | [**DSpark Multi-GPU Serving Benchmark**](https://github.com/xuhuan51/dspark-spec-serving-benchmark) | 8×B300 SGLang serving &amp; profiling for **Kimi-K3 MXFP4 (2.8T) + DSpark**: C32 +57.9% throughput (TPOT P50 68.6→48.6 ms); Profiler-driven Mamba pool unlock (39→72), Compact Verify + SPS table + D2H sync removal (−21.0% decode GPU time, 713.3 tok/s E2E / 1,516.0 tok/s peak). |
 | [**AISimulate Multi-Accelerator**](https://github.com/xuhuan51/aisimulate-multi-accelerator) | Multi-accelerator LLM serving simulation and calibration workflows across Ascend 910C &amp; NVIDIA GPUs, cutting throughput prediction error on GLM-5.2 (+53.4%→+8.6%) and Qwen3.5-397B (+42–49%→+1.9–4.3%). |
+| [**MiniMax-H3 Multi-GPU DiT Optimization**](https://github.com/xuhuan51/minimax-h3-dit-optimization) | Full-stack **MiniMax-H3 / VDN-MiniMax-H3** video/audio DiT acceleration on MetaX C550: 30-line FP32 Triton Gauss-Jordan `inv(I+A)` (19.2× op speedup, 662× lower error vs TF32 Cholesky), native `block_sparse_attn` + zero-leak LeMiCa (768p 15s **7.25×–12.67×** speedup), ChunkDiT long-video (**46s→114s**), and 2K/4K super-resolution (**1.05×–1.11×** vs 4× RTX PRO 5000, up to **4.02×** with 2-step + TAEH3). |
 | [**LLM Serving Stack**](https://github.com/xuhuan51/llm-serving-stack) | Reproducible serving experiments covering TP/DP topology (2×TP4 vs TP8), vLLM V1 prefix-aware admission control (2.70× task throughput), FlashInfer decode tuning, and SLO analysis. |
 | [**vLLM MoE Kernels**](https://github.com/xuhuan51/vllm-moe-kernels) | MoE kernel profiling, shape-specific tiling, and numerical correctness experiments for GPU inference optimization. |
 
