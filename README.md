@@ -6,16 +6,16 @@
   />
 
   <p>
-    I build and optimize LLM &amp; multimodal inference systems — from GPU kernels and KV-cache scheduling<br/>
-    to multi-GPU speculative decoding, performance simulation, and heterogeneous accelerator serving.
+    I build and optimize LLM &amp; multimodal inference systems — from 256-Die disaggregated MoE clusters and GPU kernels<br/>
+    to multi-GPU speculative decoding, KV-cache scheduling, and cross-accelerator performance simulation.
   </p>
 
   <p>
     <code>LLM Serving</code>
+    <code>PD Disaggregation &amp; Large-EP MoE</code>
     <code>SGLang / vLLM</code>
     <code>Speculative Decoding</code>
     <code>CUDA / Triton / CuTeDSL</code>
-    <code>Performance Simulation</code>
   </p>
 
   <sub>
@@ -39,14 +39,16 @@
 
 ## What I Work On
 
+- **Large-Scale Disaggregated MoE Serving (256-Die Clusters)** — 16-node (128× Ascend 910C, 256-Die) PD-disaggregated inference for **GLM-5.3 W8A8 (750B)** (`TP16/EP16` Prefill + `DP4+DPA/EP64` Decode), ACLGraph, MemFabric SDMA, MTP-3, **MLA TP-Dedup HiCache** (Rank-0 pinned Host pool + HCCS broadcast), **64-Die Online EPLB** P2P deadlock fixes, and full 64-Die CANN `msprof` operator attribution.
 - **LLM Inference, Speculative Decoding &amp; GPU Kernels** — SGLang / vLLM serving, **Kimi-K3 MXFP4 (2.8T) + DSpark** on 8× NVIDIA B300 (NV18), **SM100 CuTeDSL** fused Ragged KDA kernels, Auto-SPS CUDA Graph profiling, PyTorch Profiler / Nsight Systems trace attribution, and DCP=4 long-context scaling.
-- **Performance Simulation &amp; Heterogeneous Serving** — lightweight multi-accelerator simulation on **AISimulate v0.16** (native Rust `AnchorTimingProvider`, shared-MoE DP-Attention, disaggregated P→D KV handoff, and 64-Die Ascend 910C / MetaX C550 blind-test validation), plus disaggregated serving and cache-aware routing (NVIDIA Dynamo / Mooncake).
-- **Multimodal DiT &amp; Custom Kernel Optimization** — multi-GPU video/audio DiT acceleration (**MiniMax-H3 / VDN-MiniMax-H3** on MetaX C550: FP32 Triton Gauss-Jordan `inv(I+A)`, native Block-Sparse Attention, zero-leak LeMiCa caching, ChunkDiT, and 2K/4K Ulysses + FSDP) across NVIDIA B300, Ascend 910C, and MetaX C550.
+- **Performance Simulation &amp; Heterogeneous Serving** — lightweight multi-accelerator simulation on **AISimulate v0.16** (native Rust `AnchorTimingProvider`, shared-MoE DP-Attention, disaggregated P→D KV handoff, and 64-Die Ascend 910C / MetaX C550 blind-test validation), plus cache-aware routing (NVIDIA Dynamo / Mooncake).
+- **Multimodal DiT &amp; Custom Kernel Optimization** — multi-GPU video/audio DiT acceleration (**MiniMax-H3 / VDN-MiniMax-H3** on MetaX C550: FP32 Triton Gauss-Jordan `inv(I+A)`, native Block-Sparse Attention, zero-leak LeMiCa caching, ChunkDiT, and 2K/4K Ulysses + FSDP) across NVIDIA B300, Ascend 910C, MetaX C550, and TianShu BI-V150.
 
 ## Selected Work
 
 | Project | Highlights |
 | --- | --- |
+| [**Ascend 910C 256-Die MoE Disaggregated Serving**](https://github.com/xuhuan51/ascend-moe-disagg) | 16-node (128× Ascend 910C, 256-Die) PD-disaggregated serving &amp; SGLang source optimization for **GLM-5.3 W8A8 (750B, 256 experts)**: **12.4×** 8K/1K SLA Goodput vs same-card Non-PD; **1,445.1 tok/s** on 8P8D C256; full-stack (HiCache + EPLB + MTP-3) hits **172.0 tok/s** (**1.99×** throughput, **11.0×** lower TTFT, **5.26×** Goodput) on 32K AgentX; **MLA TP-Dedup HiCache** (**16×** less pinned RAM `588→36.7 GB`, **70×** SDMA recovery) and **64-Die EPLB** P2P deadlock fix + `msprof` attribution (**-11.9%** DeepEP with `RED0`, quantifying **+18.5%** `GroupedMatmul` tax in `RED64`). |
 | [**Kimi-K3 on 8×B300: Speculative Serving &amp; CuTeDSL**](https://github.com/xuhuan51/kimi-k3-b300-spec-serving) | Full-stack serving &amp; kernel study for **Kimi-K3 MXFP4 (2.8T, 69 KDA + 23 MLA)** on 8×B300 NV18 (14 controlled arms, 72 cases): **1,661.4 tok/s** clean C64 8K/1K (**+33.3%** pure spec vs FP8 NoSpec) &amp; **2,387.5 tok/s** C128 2K/512 (**+51.9%**); **SM100 CuTeDSL Ragged KDA** fusion (**5.21× / 4.04×** layer speedup, `0.00000` GPU err), Dispersed-Page Auto-SPS, and DCP=4 scaling. |
 | [**MiniMax-H3 Multi-GPU DiT Optimization**](https://github.com/xuhuan51/minimax-h3-dit-optimization) | Full-stack **MiniMax-H3 / VDN-MiniMax-H3** video/audio DiT acceleration on MetaX C550: 30-line FP32 Triton Gauss-Jordan `inv(I+A)` (**19.2×** op speedup, **662×** lower error vs TF32 Cholesky), native `block_sparse_attn` + zero-leak LeMiCa (768p 15s **7.25×–12.67×** speedup), ChunkDiT long-video (**46s→114s**), and 2K/4K super-resolution (**1.05×–1.11×** vs 4× RTX PRO 5000, up to **4.02×** with 2-step + TAEH3). |
 | [**AISimulate Multi-Accelerator**](https://github.com/xuhuan51/aisimulate-multi-accelerator) | Lightweight cross-hardware LLM serving simulation on **AISimulate v0.16** (native Rust `AnchorTimingProvider`, shared-MoE DP-Attention &amp; α–β disaggregated KV handoff): **8–30 min** zero-reuse calibration across Ascend 910C (up to 64 Dies) &amp; MetaX C550, achieving **5.9%–10.5% throughput MAPE** across 5 model architectures (Qwen3-235B 64D `5.92%`, Intern-S1 BF16 `6.84%`, C550 Qwen3-32B `8.94%`) and **96.2%** 64-Die topology ranking accuracy. |
@@ -59,6 +61,8 @@
 - **NVIDIA Dynamo / aisim** · [#928](https://github.com/ai-dynamo/aisim/pull/928) / [#785](https://github.com/ai-dynamo/aisim/pull/785) / [#736](https://github.com/ai-dynamo/aisim/pull/736) (**Merged**) — add SGLang serial-replay CPU batch-selection modeling and Chunked Prefill search; fix large calibration checkpoint loss during supervised search.
 
 **Selected Active PRs (In Review)**
+- **SGLang** · [#60873](https://github.com/sgl-project/sglang/pull/60873) — MLA host-memory TP deduplication with Rank-0 pinned pool and HCCS broadcast (`16×` pinned RAM reduction, `3.61×` D2H speedup, `70×` SDMA recovery).
+- **SGLang** · [#60808](https://github.com/sgl-project/sglang/pull/60808) — default NPU EPLB P2P batch chunk size to `1` with per-chunk sync, eliminating 64-Die multi-node Ascend HCCL cyclic deadlocks.
 - **SGLang** · [#61283](https://github.com/sgl-project/sglang/pull/61283) — enable fused SM100 CuTeDSL verify kernel for compact ragged KDA verify (`5.21× / 4.04×` layer speedup).
 - **SGLang** · [#56290](https://github.com/sgl-project/sglang/pull/56290) — auto-profile DSpark SPS cost table from captured ragged verify CUDA graphs.
 - **SGLang** · [#56738](https://github.com/sgl-project/sglang/pull/56738) — support DFlash/DFlash2 speculative decoding on Ascend NPU (ModelSlim QuaRot, bidirectional SWA, DCP, and Triton/fused-KV acceleration).
@@ -66,7 +70,7 @@
 
 ## Working With
 
-`Python` · `C++` · `Rust` · `CUDA` · `Triton` · `CuTeDSL` · `PyTorch` · `SGLang` · `vLLM` · `NCCL` · `Nsight Systems` · `Docker` · `Kubernetes` · `Prometheus`
+`Python` · `C++` · `Rust` · `CUDA` · `Triton` · `CuTeDSL` · `PyTorch` · `SGLang` · `vLLM` · `NCCL` · `HCCL` · `Nsight Systems` · `CANN msprof` · `Docker` · `Kubernetes` · `Prometheus`
 
 <details>
 <summary>Earlier work: AI agents and agent platforms</summary>
