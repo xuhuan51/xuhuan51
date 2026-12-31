@@ -56,6 +56,7 @@
 ## Open Source
 
 **Merged**
+- **SGLang** · [#63050](https://github.com/sgl-project/sglang/pull/63050) (**Merged**) — add Kimi-K3 (E=896, topk=16) B300 SXM6 AC moe_front epilogue and dual-stream overlap strategy tuning tables (+4.3%–9.2% epilogue, +3.2%–16.1% overlap).
 - **vLLM** · [#51381](https://github.com/vllm-project/vllm/pull/51381) (**Merged**) — propagate request `session_id` into GPU `BlockStored` KV Events with backward-compatible serialization and prefix-cache regression tests.
 - **vLLM-Omni** · [#8279](https://github.com/vllm-project/vllm-omni/pull/8279) (**Merged**) — fix Qwen3-Omni realtime routing fallback under typed stage configs.
 - **NVIDIA Dynamo / aisim** · [#928](https://github.com/ai-dynamo/aisim/pull/928) / [#785](https://github.com/ai-dynamo/aisim/pull/785) / [#736](https://github.com/ai-dynamo/aisim/pull/736) (**Merged**) — add SGLang serial-replay CPU batch-selection modeling and Chunked Prefill search; fix large calibration checkpoint loss during supervised search.
@@ -63,6 +64,7 @@
 **Selected Active PRs (In Review)**
 - **SGLang** · [#60873](https://github.com/sgl-project/sglang/pull/60873) — MLA host-memory TP deduplication with Rank-0 pinned pool and HCCS broadcast (`16×` pinned RAM reduction, `3.61×` D2H speedup, `70×` SDMA recovery).
 - **SGLang** · [#60808](https://github.com/sgl-project/sglang/pull/60808) — default NPU EPLB P2P batch chunk size to `1` with per-chunk sync, eliminating 64-Die multi-node Ascend HCCL cyclic deadlocks.
+- **SGLang** · [#63052](https://github.com/sgl-project/sglang/pull/63052) — add TP2/TP4 and expand TP8 B300 SXM6 AC sp_collective tuning tables (+15%–86% vs NCCL) with pply_into copy fallback for kimi_k3 FP8 o_proj.
 - **SGLang** · [#61283](https://github.com/sgl-project/sglang/pull/61283) — enable fused SM100 CuTeDSL verify kernel for compact ragged KDA verify (`5.21× / 4.04×` layer speedup).
 - **SGLang** · [#56290](https://github.com/sgl-project/sglang/pull/56290) — auto-profile DSpark SPS cost table from captured ragged verify CUDA graphs.
 - **SGLang** · [#56738](https://github.com/sgl-project/sglang/pull/56738) — support DFlash/DFlash2 speculative decoding on Ascend NPU (ModelSlim QuaRot, bidirectional SWA, DCP, and Triton/fused-KV acceleration).
